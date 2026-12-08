@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>25th Wedding Anniversary Invitation — Mhir & Mayuri</title>
+    <title>25th Wedding Anniversary Invitation — Mihir & Mayuri</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Great Vibes (Calligraphy Script), Cormorant Garamond (Editorial Serif), Inter (Clean UI) -->
@@ -95,29 +95,33 @@
             }
         }
 
-        /* Floating Petals Animation */
+        /* Floating Rose Petals & Flowers Animation */
         .petal {
             position: fixed;
-            top: -10%;
+            top: -12%;
             pointer-events: none;
-            z-index: 1;
-            opacity: 0.65;
+            z-index: 20;
+            opacity: 0.78;
             animation: fall linear infinite;
+            will-change: transform, opacity;
         }
 
         @keyframes fall {
             0% {
-                transform: translateY(0) rotate(0deg) translateX(0px);
+                transform: translateY(0) translateX(0px) rotate(0deg) scale(0.95);
                 opacity: 0;
             }
-            15% {
-                opacity: 0.65;
+            12% {
+                opacity: 0.78;
+            }
+            50% {
+                transform: translateY(54vh) translateX(28px) rotate(185deg) scale(1);
             }
             85% {
-                opacity: 0.6;
+                opacity: 0.72;
             }
             100% {
-                transform: translateY(112vh) rotate(360deg) translateX(35px);
+                transform: translateY(114vh) translateX(-18px) rotate(370deg) scale(0.95);
                 opacity: 0;
             }
         }
@@ -229,7 +233,7 @@
             </svg>
 
             <!-- Interlocking MM Monogram Logo -->
-            <div class="flex justify-center mb-1.5" aria-label="Mhir and Mayuri Monogram">
+            <div class="flex justify-center mb-1.5" aria-label="Mihir and Mayuri Monogram">
                 <svg class="w-16 h-10 sm:w-20 sm:h-12 select-none" viewBox="0 0 100 58" xmlns="http://www.w3.org/2000/svg">
                     <text x="38" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="500" fill="#3B231E">M</text>
                     <text x="60" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="500" fill="#3B231E" stroke="#FFFBF7" stroke-width="3.5" paint-order="stroke fill">M</text>
@@ -266,7 +270,7 @@
                     A Milestone Of Love For
                 </p>
                 <h2 class="font-serif text-lg sm:text-4xl font-semibold tracking-[0.04em] sm:tracking-[0.08em] text-charcoal leading-snug">
-                    MHIR <span class="font-script text-2xl sm:text-4xl text-gold font-normal mx-1">&amp;</span> MAYURI
+                    MIHIR <span class="font-script text-2xl sm:text-4xl text-gold font-normal mx-1">&amp;</span> MAYURI
                 </h2>
                 <p class="font-serif italic text-base sm:text-lg text-charcoal/75 max-w-md mx-auto pt-1">
                     Celebrating twenty-five years of love, laughter, and cherished memories together
@@ -418,7 +422,7 @@
                     Kindly Respond &amp; Leave A Wish
                 </h3>
                 <p class="font-serif text-sm sm:text-base text-charcoal/75 mt-1">
-                    Your presence and blessings mean the world to Mhir &amp; Mayuri
+                    Your presence and blessings mean the world to Mihir &amp; Mayuri
                 </p>
             </div>
 
@@ -452,7 +456,7 @@
                     <label for="guest-message" class="block text-xs uppercase tracking-wider font-medium text-charcoal/80 mb-1.5">
                         Your Anniversary Wish *
                     </label>
-                    <textarea id="guest-message" rows="3" required placeholder="Write a warm blessing or memory for Mhir & Mayuri..."
+                    <textarea id="guest-message" rows="3" required placeholder="Write a warm blessing or memory for Mihir & Mayuri..."
                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"></textarea>
                 </div>
 
@@ -485,7 +489,7 @@
         <footer class="text-center pb-6 pt-2 text-charcoal/65">
             <p class="font-script text-2xl text-charcoal/85">With Warmest Regards</p>
             <p class="font-serif text-xs uppercase tracking-[0.2em] mt-1">
-                The Family of Mhir &amp; Mayuri
+                The Family of Mihir &amp; Mayuri
             </p>
         </footer>
 
@@ -501,30 +505,57 @@
         const STORAGE_KEY = "mm_25th_anniversary_wishes_v1";
 
         // =========================================================================
-        // 1. FLOATING WATERCOLOR PETALS GENERATOR
+        // 1. FLOATING ROSE PETALS & FLOWERS GENERATOR
         // =========================================================================
         function initFloatingPetals() {
             const container = document.getElementById("petals-container");
-            const colors = ["#F4C2C2", "#FBD5B5", "#D8CEE8", "#D4E4D8", "#F9E4E4"];
-            const petalCount = 14;
+            const roseColors = [
+                { main: "#E8999A", vein: "#D47A7C" },
+                { main: "#F2B5B5", vein: "#DE9597" },
+                { main: "#F6C8B6", vein: "#E2A792" },
+                { main: "#D99AA5", vein: "#BF7885" },
+                { main: "#E8C5D8", vein: "#CCA0B8" }
+            ];
+            const totalCount = 26;
 
-            for (let i = 0; i < petalCount; i++) {
+            for (let i = 0; i < totalCount; i++) {
                 const petal = document.createElement("div");
                 petal.className = "petal";
-                const size = Math.floor(Math.random() * 14) + 12; // 12px - 26px
-                const left = Math.random() * 100;
-                const duration = Math.random() * 12 + 14; // 14s - 26s
+                const isFlower = i % 4 === 0; // Mix of delicate 5-petal flowers and rose petals
+                const size = isFlower
+                    ? Math.floor(Math.random() * 10) + 18 // 18px - 28px flowers
+                    : Math.floor(Math.random() * 12) + 14; // 14px - 26px rose petals
+                const left = Math.random() * 98;
+                const duration = Math.random() * 10 + 11; // 11s - 21s
                 const delay = Math.random() * -20;
-                const color = colors[i % colors.length];
+                const palette = roseColors[i % roseColors.length];
 
                 petal.style.left = `${left}vw`;
                 petal.style.animationDuration = `${duration}s`;
                 petal.style.animationDelay = `${delay}s`;
-                petal.innerHTML = `
-                    <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
-                        <path d="M12 2C16.5 6 20 11 12 22C4 11 7.5 6 12 2Z" fill="${color}" fill-opacity="0.75"/>
-                    </svg>
-                `;
+
+                if (isFlower) {
+                    petal.innerHTML = `
+                        <svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none">
+                            <g fill="${palette.main}" fill-opacity="0.72">
+                                <ellipse cx="16" cy="7.5" rx="4.2" ry="6.2"/>
+                                <ellipse cx="24.2" cy="13.5" rx="4.2" ry="6.2" transform="rotate(72 24.2 13.5)"/>
+                                <ellipse cx="21" cy="23" rx="4.2" ry="6.2" transform="rotate(144 21 23)"/>
+                                <ellipse cx="11" cy="23" rx="4.2" ry="6.2" transform="rotate(216 11 23)"/>
+                                <ellipse cx="7.8" cy="13.5" rx="4.2" ry="6.2" transform="rotate(288 7.8 13.5)"/>
+                            </g>
+                            <circle cx="16" cy="16" r="3.2" fill="#D8BC8C" fill-opacity="0.9"/>
+                            <circle cx="16" cy="16" r="1.4" fill="#B08D57"/>
+                        </svg>
+                    `;
+                } else {
+                    petal.innerHTML = `
+                        <svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none">
+                            <path d="M14 3C20.5 5 24 11.5 21.5 18.5C19.5 23.5 13 25.5 9 23C4.5 20.2 3.8 13.5 7.5 8.2C9.5 5.3 11.8 3.6 14 3Z" fill="${palette.main}" fill-opacity="0.76"/>
+                            <path d="M13.5 5.5C15.5 10.5 14.8 16.5 11.5 21.5" stroke="${palette.vein}" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+                        </svg>
+                    `;
+                }
                 container.appendChild(petal);
             }
         }
@@ -617,7 +648,7 @@
             const icsContent = [
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//Mhir & Mayuri 25th Anniversary//EN",
+                "PRODID:-//Mihir & Mayuri 25th Anniversary//EN",
                 "CALSCALE:GREGORIAN",
                 "METHOD:PUBLISH",
                 "BEGIN:VEVENT",
@@ -625,8 +656,8 @@
                 "DTSTAMP:20261201T120000Z",
                 "DTSTART:20261209T140000Z",
                 "DTEND:20261209T170000Z",
-                "SUMMARY:25th Anniversary Celebration - Mhir & Mayuri",
-                "DESCRIPTION:You are warmly invited to celebrate the 25th Wedding Anniversary of Mhir & Mayuri at Fusionarry Restro & Cafe, Zundal, Ahmedabad.\\n\\nGoogle Maps: " + VENUE_MAP_URL,
+                "SUMMARY:25th Anniversary Celebration - Mihir & Mayuri",
+                "DESCRIPTION:You are warmly invited to celebrate the 25th Wedding Anniversary of Mihir & Mayuri at Fusionarry Restro & Cafe, Zundal, Ahmedabad.\\n\\nGoogle Maps: " + VENUE_MAP_URL,
                 "LOCATION:Fusionarry Restro & Cafe, No. 410, Plot No. 77, Besides Ascendia Box Cricket, Near Zundal Circle Bridge, Toll Plaza, Zundal, Ahmedabad, Gujarat 382421",
                 "STATUS:CONFIRMED",
                 "END:VEVENT",
@@ -637,7 +668,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = "25th-Anniversary-Mhir-Mayuri.ics";
+            link.download = "25th-Anniversary-Mihir-Mayuri.ics";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
