@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>25th Wedding Anniversary Invitation — Maheshkumar & Mayurika</title>
+    <title>25th Wedding Anniversary Invitation — Mhir & Mayuri</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Great Vibes (Calligraphy Script), Cormorant Garamond (Editorial Serif), Inter (Clean UI) -->
@@ -228,8 +228,16 @@
                 <path d="M35 125C55 95 90 75 130 65" stroke="#8FA893" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
             </svg>
 
+            <!-- Interlocking MM Monogram Logo -->
+            <div class="flex justify-center mb-1.5" aria-label="Mhir and Mayuri Monogram">
+                <svg class="w-16 h-10 sm:w-20 sm:h-12 select-none" viewBox="0 0 100 58" xmlns="http://www.w3.org/2000/svg">
+                    <text x="38" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="500" fill="#3B231E">M</text>
+                    <text x="60" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="46" font-weight="500" fill="#3B231E" stroke="#FFFBF7" stroke-width="3.5" paint-order="stroke fill">M</text>
+                </svg>
+            </div>
+
             <!-- Top Subtitle -->
-            <p class="font-serif uppercase tracking-[0.28em] text-xs sm:text-sm text-charcoal/80 font-medium mt-2">
+            <p class="font-serif uppercase tracking-[0.28em] text-xs sm:text-sm text-charcoal/80 font-medium mt-1">
                 You Are Invited To
             </p>
 
@@ -258,7 +266,7 @@
                     A Milestone Of Love For
                 </p>
                 <h2 class="font-serif text-lg sm:text-4xl font-semibold tracking-[0.04em] sm:tracking-[0.08em] text-charcoal leading-snug">
-                    MAHESHKUMAR <span class="font-script text-2xl sm:text-4xl text-gold font-normal mx-1">&amp;</span> MAYURIKA
+                    MHIR <span class="font-script text-2xl sm:text-4xl text-gold font-normal mx-1">&amp;</span> MAYURI
                 </h2>
                 <p class="font-serif italic text-base sm:text-lg text-charcoal/75 max-w-md mx-auto pt-1">
                     Celebrating twenty-five years of love, laughter, and cherished memories together
@@ -410,7 +418,7 @@
                     Kindly Respond &amp; Leave A Wish
                 </h3>
                 <p class="font-serif text-sm sm:text-base text-charcoal/75 mt-1">
-                    Your presence and blessings mean the world to Maheshkumar &amp; Mayurika
+                    Your presence and blessings mean the world to Mhir &amp; Mayuri
                 </p>
             </div>
 
@@ -444,7 +452,7 @@
                     <label for="guest-message" class="block text-xs uppercase tracking-wider font-medium text-charcoal/80 mb-1.5">
                         Your Anniversary Wish *
                     </label>
-                    <textarea id="guest-message" rows="3" required placeholder="Write a warm blessing or memory for Maheshkumar & Mayurika..."
+                    <textarea id="guest-message" rows="3" required placeholder="Write a warm blessing or memory for Mhir & Mayuri..."
                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"></textarea>
                 </div>
 
@@ -477,7 +485,7 @@
         <footer class="text-center pb-6 pt-2 text-charcoal/65">
             <p class="font-script text-2xl text-charcoal/85">With Warmest Regards</p>
             <p class="font-serif text-xs uppercase tracking-[0.2em] mt-1">
-                The Family of Maheshkumar &amp; Mayurika
+                The Family of Mhir &amp; Mayuri
             </p>
         </footer>
 
@@ -609,7 +617,7 @@
             const icsContent = [
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//Maheshkumar & Mayurika 25th Anniversary//EN",
+                "PRODID:-//Mhir & Mayuri 25th Anniversary//EN",
                 "CALSCALE:GREGORIAN",
                 "METHOD:PUBLISH",
                 "BEGIN:VEVENT",
@@ -617,8 +625,8 @@
                 "DTSTAMP:20261201T120000Z",
                 "DTSTART:20261209T140000Z",
                 "DTEND:20261209T170000Z",
-                "SUMMARY:25th Anniversary Celebration - Maheshkumar & Mayurika",
-                "DESCRIPTION:You are warmly invited to celebrate the 25th Wedding Anniversary of Maheshkumar & Mayurika at Fusionarry Restro & Cafe, Zundal, Ahmedabad.\\n\\nGoogle Maps: " + VENUE_MAP_URL,
+                "SUMMARY:25th Anniversary Celebration - Mhir & Mayuri",
+                "DESCRIPTION:You are warmly invited to celebrate the 25th Wedding Anniversary of Mhir & Mayuri at Fusionarry Restro & Cafe, Zundal, Ahmedabad.\\n\\nGoogle Maps: " + VENUE_MAP_URL,
                 "LOCATION:Fusionarry Restro & Cafe, No. 410, Plot No. 77, Besides Ascendia Box Cricket, Near Zundal Circle Bridge, Toll Plaza, Zundal, Ahmedabad, Gujarat 382421",
                 "STATUS:CONFIRMED",
                 "END:VEVENT",
@@ -629,7 +637,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = "25th-Anniversary-Maheshkumar-Mayurika.ics";
+            link.download = "25th-Anniversary-Mhir-Mayuri.ics";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
