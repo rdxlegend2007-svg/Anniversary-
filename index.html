@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25th Wedding Anniversary Invitation — Maheshkumar & Mayurika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes (Calligraphy Script), Cormorant Garamond (Editorial Serif), Inter (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- QRCode.js for guaranteed scannable QR code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Canvas Confetti for celebratory RSVP feedback -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: '#F9E4E4',
+                        peach: '#FDE8D7',
+                        cream: '#FFFBF7',
+                        lavender: '#EAE4F2',
+                        sage: '#E2ECE5',
+                        charcoal: '#2C2627',
+                        gold: '#B08D57',
+                        goldLight: '#D8BC8C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Gentle float-bounce for scroll tooltip arrow */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(3px); }
+        }
+        .animate-gentle-bounce {
+            animation: gentleBounce 1.8s ease-in-out infinite;
+        }
+
+        /* Custom Watercolor Floral Background & Subtle Animations */
+        body {
+            background-color: #FAF3EE;
+            background-image: 
+                radial-gradient(circle at 12% 15%, rgba(247, 202, 201, 0.55) 0%, transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(253, 218, 192, 0.6) 0%, transparent 45%),
+                radial-gradient(circle at 85% 65%, rgba(216, 206, 232, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 15% 80%, rgba(212, 228, 216, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 251, 247, 0.85) 0%, rgba(250, 243, 238, 0.95) 100%);
+            color: #2C2627;
+            overflow-x: hidden;
+        }
+
+        /* Fine paper texture overlay */
+        .paper-card {
+            background: linear-gradient(165deg, rgba(255, 252, 249, 0.94) 0%, rgba(253, 244, 239, 0.92) 50%, rgba(249, 242, 247, 0.94) 100%);
+            backdrop-filter: blur(12px);
+            box-shadow: 
+                0 20px 50px -12px rgba(92, 68, 62, 0.14),
+                0 0 0 1px rgba(176, 141, 87, 0.22),
+                inset 0 0 40px rgba(249, 228, 228, 0.35);
+        }
+
+        /* Delicate gold inner frame */
+        .gold-double-border {
+            position: relative;
+        }
+        .gold-double-border::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(176, 141, 87, 0.35);
+            border-radius: 1.15rem;
+            pointer-events: none;
+        }
+        @media (min-width: 640px) {
+            .gold-double-border::before {
+                inset: 10px;
+                border-radius: 1.25rem;
+            }
+        }
+
+        /* Floating Petals Animation */
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.65;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(112vh) rotate(360deg) translateX(35px);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle shimmer on script title */
+        .gold-shimmer {
+            background: linear-gradient(110deg, #2C2627 35%, #8C6A36 50%, #2C2627 65%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 100% center; }
+            50% { background-position: 0% center; }
+        }
+
+        /* Smooth fade-up entrance */
+        .fade-up {
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom scrollbar for guestbook */
+        .wishes-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .wishes-scroll::-webkit-scrollbar-track {
+            background: rgba(249, 228, 228, 0.3);
+            border-radius: 9999px;
+        }
+        .wishes-scroll::-webkit-scrollbar-thumb {
+            background: rgba(176, 141, 87, 0.4);
+            border-radius: 9999px;
+        }
+
+        /* Ensure QR image centers cleanly */
+        #qrcode img, #qrcode canvas {
+            margin: 0 auto;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-blush selection:text-charcoal relative">
+
+    <!-- Floating Watercolor Petals Container -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Custom Toast Notification Banner (No alert() used) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-charcoal text-cream px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-xl border border-gold/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse shrink-0"></span>
+            <span id="toast-message" class="truncate">Link copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Lovely Contextual Scroll Tooltip -->
+    <button id="scroll-tooltip"
+            onclick="scrollToNextSection()"
+            aria-label="Scroll to next section"
+            class="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-2rem)] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-cream/95 backdrop-blur-md border border-gold/45 shadow-[0_10px_30px_-8px_rgba(176,141,87,0.35)] flex items-center gap-2 sm:gap-2.5 text-xs sm:text-sm font-serif tracking-wide text-charcoal hover:bg-white hover:border-gold transition-all duration-500 cursor-pointer">
+        <span id="scroll-tooltip-icon" class="flex items-center justify-center w-6 h-6 rounded-full bg-blush/80 text-gold shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+        </span>
+        <span id="scroll-tooltip-text" class="font-medium whitespace-nowrap">Scroll for Venue &amp; Location</span>
+        <svg class="w-3.5 h-3.5 text-gold animate-gentle-bounce shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+
+    <!-- Main Invitation Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-3.5 sm:px-4 pt-6 pb-20 sm:py-12 space-y-6 sm:space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. HERO INVITATION CARD (Matching Watercolor Floral Style) -->
+        <!-- ========================================================= -->
+        <section class="paper-card gold-double-border rounded-3xl p-5 sm:p-12 text-center relative overflow-hidden fade-up">
+            
+            <!-- Decorative Top-Left Watercolor Botanical SVG -->
+            <svg class="absolute -top-6 -left-6 w-40 h-40 sm:w-52 sm:h-52 opacity-45 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="55" cy="55" r="45" fill="#F4C2C2" fill-opacity="0.55"/>
+                <circle cx="95" cy="40" r="35" fill="#FBD5B5" fill-opacity="0.6"/>
+                <circle cx="40" cy="100" r="32" fill="#D8CEE8" fill-opacity="0.5"/>
+                <path d="M35 125C55 95 90 75 130 65" stroke="#8FA893" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+                <ellipse cx="82" cy="82" rx="14" ry="7" transform="rotate(-35 82 82)" fill="#9EB8A2" fill-opacity="0.45"/>
+                <ellipse cx="108" cy="70" rx="12" ry="6" transform="rotate(-20 108 70)" fill="#9EB8A2" fill-opacity="0.4"/>
+            </svg>
+
+            <!-- Decorative Bottom-Right Watercolor Botanical SVG -->
+            <svg class="absolute -bottom-6 -right-6 w-44 h-44 sm:w-56 sm:h-56 opacity-45 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="55" cy="55" r="45" fill="#D8CEE8" fill-opacity="0.55"/>
+                <circle cx="95" cy="40" r="35" fill="#F4C2C2" fill-opacity="0.55"/>
+                <circle cx="40" cy="100" r="35" fill="#FBD5B5" fill-opacity="0.6"/>
+                <path d="M35 125C55 95 90 75 130 65" stroke="#8FA893" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+            </svg>
+
+            <!-- Top Subtitle -->
+            <p class="font-serif uppercase tracking-[0.28em] text-xs sm:text-sm text-charcoal/80 font-medium mt-2">
+                You Are Invited To
+            </p>
+
+            <!-- Script Milestone Title -->
+            <div class="my-2 sm:my-3">
+                <h1 class="font-script text-7xl sm:text-8xl md:text-9xl leading-none gold-shimmer select-none py-1">
+                    25th
+                </h1>
+                <p class="font-serif uppercase tracking-[0.2em] sm:tracking-[0.35em] text-base sm:text-2xl text-charcoal font-medium -mt-2 sm:-mt-3">
+                    Wedding Anniversary
+                </p>
+            </div>
+
+            <!-- Classic Calligraphic Flourish Divider -->
+            <div class="flex items-center justify-center my-5 sm:my-6" aria-hidden="true">
+                <svg class="w-44 sm:w-56 h-8 text-charcoal/75" viewBox="0 0 240 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M120 18C105 8 85 8 75 18C65 28 45 28 35 18C28 11 15 13 10 18M120 18C135 8 155 8 165 18C175 28 195 28 205 18C212 11 225 13 230 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M120 18C105 28 85 28 75 18C65 8 45 8 35 18M120 18C135 28 155 28 165 18C175 8 195 8 205 18" stroke="#B08D57" stroke-width="1" stroke-linecap="round"/>
+                    <circle cx="120" cy="18" r="2.5" fill="#B08D57"/>
+                </svg>
+            </div>
+
+            <!-- Couple Honour Section -->
+            <div class="space-y-2">
+                <p class="font-serif uppercase tracking-[0.24em] text-xs sm:text-sm text-charcoal/75">
+                    A Milestone Of Love For
+                </p>
+                <h2 class="font-serif text-lg sm:text-4xl font-semibold tracking-[0.04em] sm:tracking-[0.08em] text-charcoal leading-snug">
+                    MAHESHKUMAR <span class="font-script text-2xl sm:text-4xl text-gold font-normal mx-1">&amp;</span> MAYURIKA
+                </h2>
+                <p class="font-serif italic text-base sm:text-lg text-charcoal/75 max-w-md mx-auto pt-1">
+                    Celebrating twenty-five years of love, laughter, and cherished memories together
+                </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent mx-auto my-6"></div>
+
+            <!-- Date, Time & Venue Summary -->
+            <div class="space-y-3">
+                <p class="font-serif uppercase tracking-[0.18em] text-sm sm:text-base font-semibold text-charcoal">
+                    Wednesday, 09th December 2026 <span class="text-gold mx-1.5">|</span> 7:30 PM Onwards
+                </p>
+                <div class="pt-1">
+                    <p class="font-serif uppercase tracking-[0.14em] text-sm sm:text-base font-bold text-charcoal">
+                        Fusionarry Restro &amp; Cafe
+                    </p>
+                    <p class="font-serif text-sm sm:text-base text-charcoal/80 max-w-md mx-auto leading-relaxed mt-0.5">
+                        No. 410, Plot No. 77, Besides Ascendia Box Cricket, Near Zundal Circle Bridge, Toll Plaza, Zundal, Ahmedabad, Gujarat 382421
+                    </p>
+                </div>
+            </div>
+
+            <!-- Primary Quick Actions -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="downloadICS()" class="px-5 py-2.5 rounded-full bg-charcoal text-cream hover:bg-charcoal/90 transition shadow-sm text-xs sm:text-sm font-medium tracking-wide flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    Add to Calendar
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. LIVE COUNTDOWN TIMER                                   -->
+        <!-- ========================================================= -->
+        <section class="paper-card rounded-3xl p-6 sm:p-8 text-center fade-up" style="animation-delay: 0.1s;">
+            <p class="font-serif uppercase tracking-[0.25em] text-xs text-charcoal/70 mb-1">
+                Counting Down To The Celebration
+            </p>
+            <h3 class="font-script text-3xl sm:text-4xl text-charcoal mb-5">
+                Until We Gather Together
+            </h3>
+
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                <div class="bg-white/75 border border-gold/25 rounded-2xl py-3 px-2 shadow-sm">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-charcoal">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/65 mt-1 block">Days</span>
+                </div>
+                <div class="bg-white/75 border border-gold/25 rounded-2xl py-3 px-2 shadow-sm">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-charcoal">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/65 mt-1 block">Hours</span>
+                </div>
+                <div class="bg-white/75 border border-gold/25 rounded-2xl py-3 px-2 shadow-sm">
+                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-charcoal">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/65 mt-1 block">Minutes</span>
+                </div>
+                <div class="bg-white/75 border border-gold/25 rounded-2xl py-3 px-2 shadow-sm">
+                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/65 mt-1 block">Seconds</span>
+                </div>
+            </div>
+            <p id="countdown-status" class="font-serif italic text-sm text-charcoal/75 mt-4">
+                Wednesday, 09th December 2026 • 7:30 PM IST
+            </p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. VENUE LOCATION & SCANNABLE QR CODE CARD                -->
+        <!-- ========================================================= -->
+        <section id="location-section" class="paper-card rounded-3xl p-6 sm:p-8 fade-up scroll-mt-6" style="animation-delay: 0.2s;">
+            <div class="text-center mb-6">
+                <p class="font-serif uppercase tracking-[0.25em] text-xs text-charcoal/70 mb-1">
+                    Venue &amp; Directions
+                </p>
+                <h3 class="font-script text-3xl sm:text-4xl text-charcoal">
+                    Join Us For Dinner &amp; Joy
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                <!-- Left: Venue Details & Map Link -->
+                <div class="md:col-span-3 space-y-4 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/60 text-charcoal text-xs font-medium">
+                        <svg class="w-3.5 h-3.5 text-charcoal/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Zundal, Ahmedabad
+                    </div>
+
+                    <div>
+                        <h4 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">
+                            Fusionarry Restro &amp; Cafe
+                        </h4>
+                        <p class="text-sm text-charcoal/80 leading-relaxed mt-1.5">
+                            No. 410, Plot No. 77, Besides Ascendia Box Cricket,<br>
+                            Near Zundal Circle Bridge, Toll Plaza,<br>
+                            Zundal, Ahmedabad, Gujarat 382421
+                        </p>
+                    </div>
+
+                    <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Fusionarry+Restro+%26+Cafe+Zundal+Ahmedabad&query_place_id=ChIJIzeAl8KDXjkRGnzsoTO9a60" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto justify-center px-5 py-2.5 rounded-full bg-gold hover:bg-gold/90 text-white transition shadow-sm text-xs sm:text-sm font-medium tracking-wide inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                            Open Google Maps
+                        </a>
+                        <button onclick="copyMapLink()" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-full bg-white/80 hover:bg-white text-charcoal border border-gold/35 transition text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Auto-generated Scannable QR Code -->
+                <div class="md:col-span-2 flex flex-col items-center justify-center bg-white/85 border border-gold/30 rounded-2xl p-4 shadow-sm">
+                    <div id="qrcode" class="p-2 bg-white rounded-xl shadow-inner"></div>
+                    <p class="font-serif uppercase tracking-[0.16em] text-[11px] font-semibold text-charcoal mt-2.5">
+                        Scan For Location
+                    </p>
+                    <button onclick="downloadQRCode()" class="mt-1.5 text-[11px] text-gold hover:underline font-medium flex items-center gap-1 cursor-pointer">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Save QR Image
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. INTERACTIVE RSVP & CELEBRATORY WISHES GUESTBOOK        -->
+        <!-- ========================================================= -->
+        <section id="wishes-section" class="paper-card rounded-3xl p-6 sm:p-8 fade-up scroll-mt-6" style="animation-delay: 0.3s;">
+            <div class="text-center mb-6">
+                <p class="font-serif uppercase tracking-[0.25em] text-xs text-charcoal/70 mb-1">
+                    RSVP &amp; Blessings
+                </p>
+                <h3 class="font-script text-3xl sm:text-4xl text-charcoal">
+                    Kindly Respond &amp; Leave A Wish
+                </h3>
+                <p class="font-serif text-sm sm:text-base text-charcoal/75 mt-1">
+                    Your presence and blessings mean the world to Maheshkumar &amp; Mayurika
+                </p>
+            </div>
+
+            <!-- RSVP Form -->
+            <form id="rsvp-form" class="space-y-4 bg-white/65 border border-gold/25 rounded-2xl p-4 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="guest-name" class="block text-xs uppercase tracking-wider font-medium text-charcoal/80 mb-1.5">
+                            Your Full Name *
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="e.g., Aarav & Priya Patel"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/40">
+                    </div>
+
+                    <div>
+                        <label for="guest-status" class="block text-xs uppercase tracking-wider font-medium text-charcoal/80 mb-1.5">
+                            Will You Join Us? *
+                        </label>
+                        <select id="guest-status"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40">
+                            <option value="Joyfully Attending">Joyfully Attending ✨</option>
+                            <option value="Wouldn't Miss It!">Wouldn't Miss It for the World! 🥂</option>
+                            <option value="Coming with Hugs &amp; Blessings">Coming with Big Hugs &amp; Blessings 💐</option>
+                            <option value="Ready to Celebrate!">Ready to Celebrate 25 Years! 🎉</option>
+                            <option value="Sending Love From Afar">Sending Love &amp; Wishes From Afar 💌</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="guest-message" class="block text-xs uppercase tracking-wider font-medium text-charcoal/80 mb-1.5">
+                        Your Anniversary Wish *
+                    </label>
+                    <textarea id="guest-message" rows="3" required placeholder="Write a warm blessing or memory for Maheshkumar & Mayurika..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-charcoal hover:bg-charcoal/90 text-cream font-medium text-sm tracking-wide transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Send RSVP &amp; Wish</span>
+                    <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Live Guestbook Wall -->
+            <div class="mt-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-serif uppercase tracking-[0.18em] text-xs font-semibold text-charcoal/80">
+                        Celebratory Wishes Wall
+                    </h4>
+                    <span id="wishes-count-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-blush text-charcoal font-medium">
+                        0 Wishes
+                    </span>
+                </div>
+
+                <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1 wishes-scroll">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-6 pt-2 text-charcoal/65">
+            <p class="font-script text-2xl text-charcoal/85">With Warmest Regards</p>
+            <p class="font-serif text-xs uppercase tracking-[0.2em] mt-1">
+                The Family of Maheshkumar &amp; Mayurika
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // CONFIGURATION & CONSTANTS
+        // =========================================================================
+        const VENUE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=Fusionarry+Restro+%26+Cafe+Zundal+Ahmedabad&query_place_id=ChIJIzeAl8KDXjkRGnzsoTO9a60";
+        // Target Event Time: Wednesday, December 9, 2026 at 7:30 PM IST (UTC+05:30)
+        const EVENT_DATE_ISO = "2026-12-09T19:30:00+05:30";
+        const STORAGE_KEY = "mm_25th_anniversary_wishes_v1";
+
+        // =========================================================================
+        // 1. FLOATING WATERCOLOR PETALS GENERATOR
+        // =========================================================================
+        function initFloatingPetals() {
+            const container = document.getElementById("petals-container");
+            const colors = ["#F4C2C2", "#FBD5B5", "#D8CEE8", "#D4E4D8", "#F9E4E4"];
+            const petalCount = 14;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement("div");
+                petal.className = "petal";
+                const size = Math.floor(Math.random() * 14) + 12; // 12px - 26px
+                const left = Math.random() * 100;
+                const duration = Math.random() * 12 + 14; // 14s - 26s
+                const delay = Math.random() * -20;
+                const color = colors[i % colors.length];
+
+                petal.style.left = `${left}vw`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                petal.innerHTML = `
+                    <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C16.5 6 20 11 12 22C4 11 7.5 6 12 2Z" fill="${color}" fill-opacity="0.75"/>
+                    </svg>
+                `;
+                container.appendChild(petal);
+            }
+        }
+
+        // =========================================================================
+        // 2. LIVE COUNTDOWN TIMER (IST)
+        // =========================================================================
+        function updateCountdown() {
+            const targetTime = new Date(EVENT_DATE_ISO).getTime();
+            const now = Date.now();
+            const diff = targetTime - now;
+
+            const daysEl = document.getElementById("cd-days");
+            const hoursEl = document.getElementById("cd-hours");
+            const minutesEl = document.getElementById("cd-minutes");
+            const secondsEl = document.getElementById("cd-seconds");
+            const statusEl = document.getElementById("countdown-status");
+
+            if (diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                statusEl.textContent = "The 25th Anniversary Celebration has begun!";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(days).padStart(2, "0");
+            hoursEl.textContent = String(hours).padStart(2, "0");
+            minutesEl.textContent = String(minutes).padStart(2, "0");
+            secondsEl.textContent = String(seconds).padStart(2, "0");
+        }
+
+        // =========================================================================
+        // 3. SCANNABLE QR CODE GENERATION & DOWNLOAD
+        // =========================================================================
+        function generateVenueQRCode() {
+            const qrContainer = document.getElementById("qrcode");
+            qrContainer.innerHTML = "";
+            try {
+                new QRCode(qrContainer, {
+                    text: VENUE_MAP_URL,
+                    width: 136,
+                    height: 136,
+                    colorDark: "#2C2627",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (err) {
+                console.error("QR generation failed:", err);
+                qrContainer.innerHTML = `<p class="text-xs text-charcoal/70 p-4">Tap "Open Google Maps" for directions</p>`;
+            }
+        }
+
+        function downloadQRCode() {
+            const canvas = document.querySelector("#qrcode canvas");
+            const img = document.querySelector("#qrcode img");
+            let dataUrl = "";
+
+            if (canvas) {
+                dataUrl = canvas.toDataURL("image/png");
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+
+            if (!dataUrl) {
+                showToast("Unable to save QR image on this browser.");
+                return;
+            }
+
+            const link = document.createElement("a");
+            link.href = dataUrl;
+            link.download = "Fusionarry-Restro-Cafe-Location-QR.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Location QR code saved!");
+        }
+
+        // =========================================================================
+        // 4. ADD TO CALENDAR (.ICS DOWNLOAD)
+        // =========================================================================
+        function downloadICS() {
+            // Wednesday, Dec 9, 2026: 7:30 PM IST (14:00 UTC) to 10:30 PM IST (17:00 UTC)
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Maheshkumar & Mayurika 25th Anniversary//EN",
+                "CALSCALE:GREGORIAN",
+                "METHOD:PUBLISH",
+                "BEGIN:VEVENT",
+                "UID:mm-25th-anniversary-20261209@invitation",
+                "DTSTAMP:20261201T120000Z",
+                "DTSTART:20261209T140000Z",
+                "DTEND:20261209T170000Z",
+                "SUMMARY:25th Anniversary Celebration - Maheshkumar & Mayurika",
+                "DESCRIPTION:You are warmly invited to celebrate the 25th Wedding Anniversary of Maheshkumar & Mayurika at Fusionarry Restro & Cafe, Zundal, Ahmedabad.\\n\\nGoogle Maps: " + VENUE_MAP_URL,
+                "LOCATION:Fusionarry Restro & Cafe, No. 410, Plot No. 77, Besides Ascendia Box Cricket, Near Zundal Circle Bridge, Toll Plaza, Zundal, Ahmedabad, Gujarat 382421",
+                "STATUS:CONFIRMED",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "25th-Anniversary-Maheshkumar-Mayurika.ics";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Calendar invite (.ics) downloaded!");
+        }
+
+        // =========================================================================
+        // 5. SHARE & CLIPBOARD UTILITIES (Using execCommand fallback per instructions)
+        // =========================================================================
+        function fallbackCopyText(text, successMsg) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg);
+            } catch (err) {
+                showToast("Could not copy automatically.");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function copyMapLink() {
+            fallbackCopyText(VENUE_MAP_URL, "Venue Google Maps link copied!");
+        }
+
+        // =========================================================================
+        // 6. TOAST BANNER FEEDBACK
+        // =========================================================================
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 3200);
+        }
+
+        // =========================================================================
+        // 7. RSVP & CELEBRATORY WISHES GUESTBOOK (localStorage)
+        // =========================================================================
+        function loadWishes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn("Storage unavailable, using in-memory wishes.");
+            }
+            return [];
+        }
+
+        function saveWishes(wishes) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+            } catch (e) {
+                console.warn("Could not persist wish to localStorage.");
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderWishes() {
+            const wishes = loadWishes();
+            const listEl = document.getElementById("wishes-list");
+            const badgeEl = document.getElementById("wishes-count-badge");
+
+            badgeEl.textContent = `${wishes.length} ${wishes.length === 1 ? "Wish" : "Wishes"}`;
+
+            if (wishes.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 px-4 bg-white/60 border border-dashed border-gold/35 rounded-2xl">
+                        <p class="font-serif italic text-sm sm:text-base text-charcoal/70">
+                            No wishes posted yet — be the first to send your love &amp; blessings!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = wishes.map(item => {
+                const isRemote = item.status === "Sending Love From Afar" || item.status === "Unable to Attend";
+                const badgeClass = isRemote
+                    ? "bg-lavender/80 text-charcoal/80"
+                    : "bg-sage/80 text-charcoal";
+                const badgeLabel = item.status === "Unable to Attend"
+                    ? "Sending Warm Wishes"
+                    : (item.status === "Attending" ? "Joyfully Attending" : item.status);
+                const statusBadge = `<span class="text-[11px] px-2.5 py-0.5 rounded-full ${badgeClass} font-medium shrink-0">${escapeHTML(badgeLabel)}</span>`;
+
+                return `
+                    <article class="bg-white/80 border border-gold/20 rounded-2xl p-3.5 sm:p-4 shadow-sm transition hover:border-gold/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <h5 class="font-serif text-base font-bold text-charcoal break-words">${escapeHTML(item.name)}</h5>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-sm text-charcoal/80 leading-relaxed italic font-serif break-words">
+                            “${escapeHTML(item.message)}”
+                        </p>
+                        <p class="text-[11px] text-charcoal/45 mt-2">${escapeHTML(item.timestamp)}</p>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("rsvp-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("guest-name");
+            const statusInput = document.getElementById("guest-status");
+            const msgInput = document.getElementById("guest-message");
+
+            const name = nameInput.value.trim();
+            const status = statusInput.value;
+            const message = msgInput.value.trim();
+
+            if (!name || !message) return;
+
+            const wishes = loadWishes();
+            wishes.unshift({
+                id: Date.now(),
+                name,
+                status,
+                message,
+                timestamp: "Just now"
+            });
+
+            saveWishes(wishes);
+            renderWishes();
+
+            // Reset form
+            nameInput.value = "";
+            msgInput.value = "";
+            statusInput.value = "Joyfully Attending";
+
+            showToast("Thank you! Your RSVP & blessing have been posted.");
+
+            // Subtle pastel confetti celebration
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 55,
+                    spread: 65,
+                    origin: { y: 0.7 },
+                    colors: ["#F4C2C2", "#D8BC8C", "#D8CEE8", "#B08D57"]
+                });
+            }
+        });
+
+        // =========================================================================
+        // 8. CONTEXTUAL SCROLL TOOLTIP (Location -> Wishes)
+        // =========================================================================
+        let currentScrollTarget = "location-section";
+
+        function scrollToNextSection() {
+            const target = document.getElementById(currentScrollTarget);
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        function updateScrollTooltip() {
+            const tooltip = document.getElementById("scroll-tooltip");
+            const textEl = document.getElementById("scroll-tooltip-text");
+            const iconEl = document.getElementById("scroll-tooltip-icon");
+            const locationEl = document.getElementById("location-section");
+            const wishesEl = document.getElementById("wishes-section");
+
+            if (!tooltip || !locationEl || !wishesEl) return;
+
+            const locTop = locationEl.getBoundingClientRect().top;
+            const wishesTop = wishesEl.getBoundingClientRect().top;
+            const triggerPoint = window.innerHeight * 0.68;
+
+            if (wishesTop <= triggerPoint) {
+                // Already at the wishes section — fade tooltip out
+                tooltip.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+                tooltip.classList.remove("opacity-100", "translate-y-0");
+            } else if (locTop <= triggerPoint) {
+                // Viewing location — guide guest to leave a wish
+                currentScrollTarget = "wishes-section";
+                textEl.textContent = "Scroll to Leave Your Wishes";
+                iconEl.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                `;
+                tooltip.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+                tooltip.classList.add("opacity-100", "translate-y-0");
+            } else {
+                // Top / Hero / Countdown — guide guest to venue location
+                currentScrollTarget = "location-section";
+                textEl.textContent = "Scroll for Venue & Location";
+                iconEl.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                `;
+                tooltip.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+                tooltip.classList.add("opacity-100", "translate-y-0");
+            }
+        }
+
+        // =========================================================================
+        // INITIALIZE ON LOAD
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            initFloatingPetals();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            generateVenueQRCode();
+            renderWishes();
+            updateScrollTooltip();
+        });
+
+        window.addEventListener("scroll", updateScrollTooltip, { passive: true });
+    </script>
+</body>
+</html>
